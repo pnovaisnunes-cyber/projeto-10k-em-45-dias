@@ -1,10 +1,11 @@
 :root {
-  --bg-canvas: #0b0b0e;
-  --bg-surface: #141418;
-  --bg-elevated: #1c1c22;
-  --bg-hover: #24242c;
+  --bg-canvas: #09090c;
+  --bg-surface: #131318;
+  --bg-elevated: #1a1a21;
+  --bg-hover: #22222b;
   --text-primary: #f5f5f7;
-  --text-secondary: #b4b6c0;
+  --text-secondary: #c2c5d0;
+  --text-subtitle: #d5d8e2;
   --text-muted: #7f828f;
   --accent-gold: #ffe600;
   --accent-amber: #f5a623;
@@ -13,9 +14,10 @@
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --font-display: "Barlow Condensed", sans-serif;
+  --font-subtitle: "Sora", system-ui, -apple-system, sans-serif;
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-card: 12px;
+  --radius-card: 14px;
   --radius-pill: 999px;
   --container-max: 1360px;
 }
@@ -39,6 +41,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-canvas);
+  background-image: radial-gradient(ellipse 80% 45% at 18% 0%, rgba(255, 230, 0, 0.055) 0%, transparent 62%);
   color: var(--text-primary);
   line-height: 1.5;
   overflow-x: hidden;
@@ -150,9 +153,13 @@ button {
 }
 
 .login-subtitle {
-  margin: 8px 0 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  margin: 10px 0 0;
+  font-family: var(--font-subtitle);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--text-subtitle);
+  line-height: 1.55;
 }
 
 .login-form {
@@ -193,6 +200,7 @@ button {
 .login-input:focus {
   outline: none;
   border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(255, 230, 0, 0.14);
 }
 
 .login-error {
@@ -481,11 +489,14 @@ button {
 }
 
 .hero-description {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   max-width: 58ch;
-  font-size: 1.05rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
+  font-family: var(--font-subtitle);
+  font-size: 1.06rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--text-subtitle);
+  line-height: 1.65;
 }
 
 .hero-actions {
@@ -493,40 +504,43 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  margin-top: 26px;
+  margin-top: 28px;
 }
 
 .btn-play {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 26px;
+  padding: 14px 28px;
   border: none;
   border-radius: 10px;
   background: var(--accent-gold);
-  color: #0b0b0e;
+  color: #09090c;
   font-size: 1rem;
   font-weight: 700;
-  transition: transform 220ms var(--ease-out-expo), background-color 180ms ease;
+  box-shadow: 0 12px 28px rgba(255, 230, 0, 0.22);
+  transition: transform 220ms var(--ease-out-expo), background-color 180ms ease, box-shadow 220ms ease;
 }
 
 .btn-play:hover {
   background: #ffed4a;
   transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(255, 230, 0, 0.3);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 22px;
+  padding: 14px 24px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
   font-size: 0.95rem;
   font-weight: 600;
-  transition: background-color 180ms ease, transform 220ms var(--ease-out-expo);
+  transition: background-color 180ms ease, transform 220ms var(--ease-out-expo), border-color 180ms ease;
 }
 
 .btn-secondary:hover {
@@ -564,9 +578,13 @@ button {
 }
 
 .shelf-subtitle {
-  margin: 6px 0 0;
+  margin: 7px 0 0;
+  font-family: var(--font-subtitle);
   font-size: 0.95rem;
-  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--text-subtitle);
+  line-height: 1.55;
 }
 
 /* Episode Grid (3 columns on desktop) */
@@ -898,8 +916,11 @@ button {
 
 .spotlight-desc {
   margin: 0;
+  font-family: var(--font-subtitle);
   font-size: 0.96rem;
-  color: var(--text-secondary);
+  font-weight: 400;
+  color: var(--text-subtitle);
+  line-height: 1.6;
   max-width: 50ch;
 }
 
@@ -923,8 +944,9 @@ button {
 .support-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 26px 28px;
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .panel-header {
