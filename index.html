@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJETO 10K EM 45 DIAS — Portal de Aulas Mercado Livre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-left">
+        <a href="#inicio" class="brand" aria-label="Projeto 10K em 45 Dias Início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+          <span class="brand-name">PROJETO <strong>10K EM 45 DIAS</strong></span>
+        </a>
+
+        <nav class="mode-nav" aria-label="Módulos e navegação">
+          <button class="mode-pill is-active" data-filter="all" type="button">Todos os Módulos</button>
+          <button class="mode-pill" data-filter="trilha" type="button">Módulo 01</button>
+          <button class="mode-pill" data-filter="sazonal" type="button">Módulo 02</button>
+          <button class="mode-pill" data-filter="checklist" type="button">Meu Progresso</button>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <div class="progress-chip" aria-live="polite">
+          <span class="progress-chip-label" id="nav-progress-text">0 de 4 aulas</span>
+          <div class="progress-chip-track" aria-hidden="true">
+            <div class="progress-chip-fill" id="nav-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Billboard -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="assets/hero-banner.jpg" alt="Ambiente cinematográfico de vendas no Mercado Livre" class="hero-img" />
+        <div class="hero-scrim-left" aria-hidden="true"></div>
+        <div class="hero-scrim-bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-title" id="hero-title">
+          Domine as Vendas no Mercado Livre
+        </h1>
+
+        <div class="hero-meta">
+          <span class="meta-badge">Projeto 10K em 45 Dias</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>4 Aulas Práticas</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span class="meta-highlight">Acesso Liberado</span>
+        </div>
+
+        <p class="hero-description">
+          Seja muito bem-vindo(a)! Para você começar com o pé direito rumo aos 10K em 45 dias, separei o passo a passo completo em aulas objetivas. Assista na ordem e já vá colocando em prática enquanto acompanha.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-play" id="hero-play-btn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="hero-play-label">Assistir Aula 1</span>
+          </button>
+
+          <a href="#trilha-principal" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>Ver Todas as Aulas</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Catalog -->
+    <div class="catalog">
+      <!-- Módulo 01: Trilha Principal -->
+      <section class="shelf" id="trilha-principal" data-section="trilha" aria-labelledby="heading-trilha">
+        <div class="shelf-header">
+          <h2 class="shelf-title" id="heading-trilha">Módulo 01 · Trilha Principal — Passo a Passo</h2>
+          <p class="shelf-subtitle">Assista na sequência exata para configurar, otimizar e escalar sua operação.</p>
+        </div>
+
+        <div class="episode-grid" id="trilha-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- Módulo 02: Especial Sazonal -->
+      <section class="shelf" id="estrategia-natal" data-section="sazonal" aria-labelledby="heading-natal">
+        <div class="shelf-header">
+          <h2 class="shelf-title" id="heading-natal">Módulo 02 · Especial Sazonal — Alta Conversão</h2>
+          <p class="shelf-subtitle">Aula bônus focada em campanhas de pico para multiplicar resultados.</p>
+        </div>
+
+        <div class="spotlight-grid" id="natal-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- Checklist de Execução & Jornada 45 Dias -->
+      <section class="shelf shelf-bottom" id="meu-progresso" data-section="checklist" aria-labelledby="heading-checklist">
+        <div class="checklist-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="shelf-title" id="heading-checklist">Plano de Execução · 45 Dias</h2>
+              <p class="shelf-subtitle">Dica: assista às aulas na ordem e siga o plano equilibrando dias de publicação (máx. 25/dia) com dias de otimização e análise.</p>
+            </div>
+            <div class="panel-header-actions">
+              <button class="btn-reset-ghost" id="reset-progress-btn" type="button">
+                Reiniciar Progresso
+              </button>
+              <span class="completion-ratio" id="checklist-ratio">0%</span>
+            </div>
+          </div>
+
+          <div class="journey-summary" aria-label="Resumo da jornada">
+            <div class="journey-stat">
+              <span class="journey-stat-label">Aulas concluídas</span>
+              <strong class="journey-stat-value" id="stat-lessons">0 / 4</strong>
+            </div>
+            <div class="journey-stat">
+              <span class="journey-stat-label">Dias concluídos</span>
+              <strong class="journey-stat-value" id="stat-days">0 / 45</strong>
+            </div>
+            <div class="journey-stat">
+              <span class="journey-stat-label">Produtos publicados</span>
+              <strong class="journey-stat-value" id="stat-products">0</strong>
+            </div>
+            <div class="journey-stat">
+              <span class="journey-stat-label">Meta de hoje</span>
+              <strong class="journey-stat-value journey-stat-accent" id="stat-today">Dia 01 · 5 produtos</strong>
+            </div>
+          </div>
+
+          <div class="progress-split">
+            <div class="progress-block">
+              <h3 class="progress-block-title">1. Ordem das Aulas</h3>
+              <ul class="checklist-list" id="checklist-items">
+                <!-- Rendered by app.js -->
+              </ul>
+            </div>
+
+            <div class="progress-block">
+              <div class="roadmap-header">
+                <h3 class="progress-block-title">2. Cronograma Diário (45 Dias)</h3>
+                <div class="phase-tabs" role="tablist" aria-label="Fases dos 45 dias">
+                  <button class="phase-tab is-active" data-phase="all" type="button">Todos (1–45)</button>
+                  <button class="phase-tab" data-phase="1" type="button">Fase 1 (1–7)</button>
+                  <button class="phase-tab" data-phase="2" type="button">Fase 2 (8–18)</button>
+                  <button class="phase-tab" data-phase="3" type="button">Fase 3 (19–32)</button>
+                  <button class="phase-tab" data-phase="4" type="button">Fase 4 (33–45)</button>
+                </div>
+              </div>
+
+              <div class="next-day-banner" id="next-day-banner" aria-live="polite">
+                <!-- Rendered by app.js -->
+              </div>
+
+              <div class="days-grid" id="days-grid">
+                <!-- Rendered by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">PROJETO 10K EM 45 DIAS</span>
+      <span class="footer-note">Área de Membros · Ferramenta de Vendas Mercado Livre</span>
+    </div>
+  </footer>
+
+  <!-- Netflix Theater Player Modal -->
+  <div class="player-modal" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="modal-lesson-title" hidden>
+    <div class="player-backdrop" id="player-backdrop"></div>
+    <div class="player-shell">
+      <div class="player-topbar">
+        <div class="player-title-group">
+          <span class="player-ep-tag" id="modal-lesson-tag">AULA 01</span>
+          <h3 class="player-title" id="modal-lesson-title">Título da Aula</h3>
+        </div>
+        <button class="player-close" id="player-close-btn" type="button" aria-label="Fechar player">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="player-frame-wrap">
+        <iframe
+          id="youtube-iframe"
+          src=""
+          title="Player da aula"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        <div class="player-shield-top" aria-hidden="true"></div>
+      </div>
+
+      <div class="player-footer">
+        <p class="player-desc" id="modal-lesson-desc"></p>
+        <div class="player-controls">
+          <button class="btn-toggle-done" id="modal-done-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="modal-done-label">Marcar como concluída</span>
+          </button>
+
+          <button class="btn-next-lesson" id="modal-next-btn" type="button">
+            <span>Próxima Aula</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
