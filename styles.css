@@ -402,10 +402,10 @@ button {
 /* Hero Billboard */
 .hero {
   position: relative;
-  min-height: clamp(500px, 74vh, 720px);
+  min-height: clamp(390px, 54vh, 520px);
   display: flex;
   align-items: flex-end;
-  padding: 110px 4vw 64px;
+  padding: 100px 4vw 48px;
   overflow: hidden;
 }
 
