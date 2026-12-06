@@ -351,6 +351,10 @@ function renderProgressUI() {
   document.getElementById("nav-progress-text").textContent = `${count} de ${total} aulas`;
   document.getElementById("nav-progress-bar").style.width = `${Math.round((count / total) * 100)}%`;
   document.getElementById("checklist-ratio").textContent = `${overallPct}%`;
+  const journeyMeter = document.getElementById("journey-meter-fill");
+  if (journeyMeter) {
+    journeyMeter.style.width = `${overallPct}%`;
+  }
 
   document.getElementById("stat-lessons").textContent = `${count} / ${total}`;
   document.getElementById("stat-days").textContent = `${daysDone} / 45`;
