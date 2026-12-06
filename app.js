@@ -8,7 +8,8 @@ const LESSONS = [
       "Comece com o pé direito: entenda a estrutura da ferramenta, faça os ajustes iniciais e prepare sua conta para vender com consistência.",
     youtubeId: "Vu_k1hZJYhc",
     youtubeUrl: "https://youtu.be/Vu_k1hZJYhc",
-    cover: "assets/aula-1.jpg",
+    cover: "https://i.ytimg.com/vi/Vu_k1hZJYhc/maxresdefault.jpg",
+    fallbackCover: "https://i.ytimg.com/vi/Vu_k1hZJYhc/hqdefault.jpg",
     category: "trilha",
   },
   {
@@ -20,7 +21,8 @@ const LESSONS = [
       "Aprenda como aplicar a ferramenta na prática para destacar seus anúncios, atrair compradores qualificados e aumentar sua taxa de conversão.",
     youtubeId: "HJ2O109-9bM",
     youtubeUrl: "https://youtu.be/HJ2O109-9bM",
-    cover: "assets/aula-2.jpg",
+    cover: "https://i.ytimg.com/vi/HJ2O109-9bM/maxresdefault.jpg",
+    fallbackCover: "https://i.ytimg.com/vi/HJ2O109-9bM/hqdefault.jpg",
     category: "trilha",
   },
   {
@@ -32,7 +34,8 @@ const LESSONS = [
       "Consolide sua operação diária, otimize o que já está funcionando e ganhe velocidade para escalar suas vendas no Mercado Livre.",
     youtubeId: "fqlqj6ITJOc",
     youtubeUrl: "https://youtu.be/fqlqj6ITJOc",
-    cover: "assets/aula-3.jpg",
+    cover: "https://i.ytimg.com/vi/fqlqj6ITJOc/maxresdefault.jpg",
+    fallbackCover: "https://i.ytimg.com/vi/fqlqj6ITJOc/hqdefault.jpg",
     category: "trilha",
   },
   {
@@ -44,7 +47,8 @@ const LESSONS = [
       "Plano especial para aproveitar o pico de demanda de fim de ano no Mercado Livre: posicionamento de ofertas, ritmo de vendas e execução rápida.",
     youtubeId: "x4TZdcTv_fk",
     youtubeUrl: "https://youtu.be/x4TZdcTv_fk",
-    cover: "assets/aula-natal.jpg",
+    cover: "https://i.ytimg.com/vi/x4TZdcTv_fk/maxresdefault.jpg",
+    fallbackCover: "https://i.ytimg.com/vi/x4TZdcTv_fk/hqdefault.jpg",
     category: "sazonal",
   },
 ];
@@ -218,14 +222,15 @@ function renderTrilhaGrid() {
       const isWatched = watchedSet.has(lesson.id);
       return `
         <article class="episode-card ${isWatched ? "is-watched" : ""}" data-lesson-id="${lesson.id}">
-          <div class="episode-thumb-wrap">
-            <img src="${lesson.cover}" alt="Capa da ${lesson.title}" class="episode-thumb" loading="lazy" />
+          <div class="episode-thumb-wrap" data-preview-id="${lesson.id}">
+            <img src="${lesson.cover}" onerror="this.onerror=null;this.src='${lesson.fallbackCover}';" alt="Prévia da ${lesson.title}" class="episode-thumb" loading="lazy" />
             <div class="episode-thumb-overlay">
               <button class="card-play-circle" type="button" data-action="play" data-id="${lesson.id}" aria-label="Assistir ${lesson.title}">
                 ${createPlayIcon(22)}
               </button>
             </div>
             <span class="ep-tag">${lesson.tag}</span>
+            <span class="preview-badge">Prévia do vídeo</span>
             <span class="ep-done-badge">${createCheckIcon()} Concluída</span>
             <div class="ep-progress-bar" aria-hidden="true">
               <div class="ep-progress-fill"></div>
@@ -270,13 +275,14 @@ function renderNatalSpotlight() {
   const isWatched = watchedSet.has(natalLesson.id);
   container.innerHTML = `
     <article class="spotlight-card ${isWatched ? "is-watched" : ""}" data-lesson-id="${natalLesson.id}">
-      <div class="spotlight-media">
-        <img src="${natalLesson.cover}" alt="Capa da ${natalLesson.title}" class="spotlight-thumb" loading="lazy" />
+      <div class="spotlight-media" data-preview-id="${natalLesson.id}">
+        <img src="${natalLesson.cover}" onerror="this.onerror=null;this.src='${natalLesson.fallbackCover}';" alt="Prévia da ${natalLesson.title}" class="spotlight-thumb" loading="lazy" />
         <div class="episode-thumb-overlay">
           <button class="card-play-circle" type="button" data-action="play" data-id="${natalLesson.id}" aria-label="Assistir ${natalLesson.title}">
             ${createPlayIcon(24)}
           </button>
         </div>
+        <span class="preview-badge">Prévia do vídeo</span>
         <span class="ep-done-badge">${createCheckIcon()} Concluída</span>
         <div class="ep-progress-bar" aria-hidden="true">
           <div class="ep-progress-fill"></div>
@@ -703,8 +709,53 @@ function setupAuth() {
   syncAuthUI();
 }
 
+/* Netflix-Style Muted Video Preview on Hover */
+function setupHoverPreviews() {
+  let hoverTimer = null;
+
+  const stopPreview = (wrap) => {
+    clearTimeout(hoverTimer);
+    if (!wrap) return;
+    wrap.classList.remove("is-previewing");
+    const existing = wrap.querySelector(".preview-iframe");
+    if (existing) existing.remove();
+  };
+
+  document.addEventListener("pointerenter", (e) => {
+    if (!(e.target instanceof Element)) return;
+    const card = e.target.closest(".episode-card, .spotlight-card");
+    if (!card) return;
+    const wrap = card.querySelector("[data-preview-id]");
+    if (!wrap || wrap.querySelector(".preview-iframe")) return;
+
+    const lesson = LESSONS.find((l) => l.id === wrap.dataset.previewId);
+    if (!lesson) return;
+
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => {
+      if (!card.matches(":hover")) return;
+      const iframe = document.createElement("iframe");
+      iframe.className = "preview-iframe";
+      iframe.title = `Prévia ${lesson.shortTitle}`;
+      iframe.allow = "autoplay; encrypted-media";
+      iframe.src = `https://www.youtube-nocookie.com/embed/${lesson.youtubeId}?autoplay=1&mute=1&controls=0&start=0&end=15&loop=1&playlist=${lesson.youtubeId}&modestbranding=1&iv_load_policy=3&rel=0`;
+      wrap.appendChild(iframe);
+      wrap.classList.add("is-previewing");
+    }, 240);
+  }, true);
+
+  document.addEventListener("pointerleave", (e) => {
+    if (!(e.target instanceof Element)) return;
+    const card = e.target.closest(".episode-card, .spotlight-card");
+    if (!card) return;
+    if (e.relatedTarget && card.contains(e.relatedTarget)) return;
+    stopPreview(card.querySelector("[data-preview-id]"));
+  }, true);
+}
+
 setupAuth();
 renderAll();
 setupModeFilters();
 setupScrollHeader();
+setupHoverPreviews();
 setupEvents();
