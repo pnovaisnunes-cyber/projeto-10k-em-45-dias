@@ -522,26 +522,53 @@ function syncModalDoneButton() {
   label.textContent = isDone ? "Aula concluída" : "Marcar como concluída";
 }
 
-/* Mode Filter Pills */
+/* Unified Tab Navigation (Desktop Top Pills + Mobile Bottom Tab Bar) */
 function setupModeFilters() {
-  const pills = document.querySelectorAll(".mode-pill");
+  const tabButtons = document.querySelectorAll("[data-tab]");
+  const hero = document.querySelector(".hero");
+  const catalog = document.querySelector(".catalog");
   const shelves = document.querySelectorAll(".shelf");
 
-  pills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const filter = pill.dataset.filter;
-      pills.forEach((p) => p.classList.remove("is-active"));
-      pill.classList.add("is-active");
+  const applyTab = (tabName) => {
+    tabButtons.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.tab === tabName);
+    });
 
-      shelves.forEach((shelf) => {
-        if (filter === "all" || shelf.dataset.section === filter) {
-          shelf.classList.remove("is-hidden");
-        } else {
-          shelf.classList.add("is-hidden");
-        }
+    if (tabName === "inicio") {
+      hero.classList.remove("is-hidden");
+      catalog.classList.remove("is-tab-view");
+      shelves.forEach((s) => s.classList.remove("is-hidden"));
+    } else if (tabName === "modulos") {
+      hero.classList.add("is-hidden");
+      catalog.classList.add("is-tab-view");
+      shelves.forEach((s) => {
+        const sec = s.dataset.section;
+        s.classList.toggle("is-hidden", sec !== "trilha" && sec !== "sazonal");
       });
+    } else if (tabName === "plano") {
+      hero.classList.add("is-hidden");
+      catalog.classList.add("is-tab-view");
+      shelves.forEach((s) => {
+        s.classList.toggle("is-hidden", s.dataset.section !== "checklist");
+      });
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTab(btn.dataset.tab);
     });
   });
+
+  const brandLink = document.querySelector(".brand");
+  if (brandLink) {
+    brandLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      applyTab("inicio");
+    });
+  }
 }
 
 /* Navbar Scroll State */
