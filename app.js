@@ -52,6 +52,8 @@ const LESSONS = [
 const STORAGE_KEY = "mercado_pro_watched_v1";
 const DAYS_STORAGE_KEY = "projeto_10k_days_v1";
 const NOTES_STORAGE_KEY = "projeto_10k_notes_v1";
+const AUTH_STORAGE_KEY = "projeto_10k_auth_v1";
+const ACCESS_CODE = "ML10K"; // Código de acesso simples para alunos
 
 function build45DayPlan() {
   return [
@@ -624,6 +626,88 @@ function setupEvents() {
   });
 }
 
+/* Simple Member Login */
+function getAuthSession() {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.identity ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function setAuthSession(identity) {
+  try {
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ identity }));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function clearAuthSession() {
+  try {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function syncAuthUI() {
+  const session = getAuthSession();
+  const gate = document.getElementById("login-gate");
+  const app = document.getElementById("app-shell");
+  if (session) {
+    gate.hidden = true;
+    app.hidden = false;
+  } else {
+    gate.hidden = false;
+    app.hidden = true;
+  }
+}
+
+function setupAuth() {
+  const form = document.getElementById("login-form");
+  const identityInput = document.getElementById("login-identity");
+  const codeInput = document.getElementById("login-code");
+  const errorEl = document.getElementById("login-error");
+  const logoutBtn = document.getElementById("logout-btn");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const identity = identityInput.value.trim();
+    const code = codeInput.value.trim().toUpperCase();
+
+    if (!identity) {
+      errorEl.textContent = "Informe seu nome ou e-mail.";
+      identityInput.focus();
+      return;
+    }
+
+    if (code !== ACCESS_CODE) {
+      errorEl.textContent = "Código de acesso inválido. Confira e tente novamente.";
+      codeInput.focus();
+      return;
+    }
+
+    errorEl.textContent = "";
+    setAuthSession(identity);
+    syncAuthUI();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  logoutBtn.addEventListener("click", () => {
+    clearAuthSession();
+    form.reset();
+    errorEl.textContent = "";
+    syncAuthUI();
+  });
+
+  syncAuthUI();
+}
+
+setupAuth();
 renderAll();
 setupModeFilters();
 setupScrollHeader();

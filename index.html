@@ -10,6 +10,60 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Simple Member Login Screen -->
+  <section class="login-gate" id="login-gate" aria-labelledby="login-title">
+    <div class="login-bg" aria-hidden="true">
+      <img src="assets/hero-banner.jpg" alt="" class="login-bg-img" />
+      <div class="login-bg-scrim"></div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </span>
+        <span class="brand-name">PROJETO <strong>10K EM 45 DIAS</strong></span>
+      </div>
+
+      <h1 class="login-title" id="login-title">Acessar Área de Membros</h1>
+      <p class="login-subtitle">Entre com seu nome ou e-mail e o código de acesso para liberar as aulas.</p>
+
+      <form class="login-form" id="login-form" novalidate>
+        <div class="login-field">
+          <label class="login-label" for="login-identity">Nome ou E-mail</label>
+          <input
+            class="login-input"
+            id="login-identity"
+            type="text"
+            placeholder="Ex: seuemail@exemplo.com"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="login-field">
+          <label class="login-label" for="login-code">Código de Acesso</label>
+          <input
+            class="login-input"
+            id="login-code"
+            type="password"
+            placeholder="Digite o código de acesso"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+
+        <button class="login-submit" type="submit">Entrar no Portal</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- App Shell (hidden until authenticated) -->
+  <div class="app-shell" id="app-shell" hidden>
   <!-- Top Navigation -->
   <header class="navbar" id="navbar">
     <div class="navbar-inner">
@@ -38,6 +92,7 @@
             <div class="progress-chip-fill" id="nav-progress-bar"></div>
           </div>
         </div>
+        <button class="btn-logout" id="logout-btn" type="button" title="Sair da conta">Sair</button>
       </div>
     </div>
   </header>
@@ -192,6 +247,7 @@
       <span class="footer-note">Área de Membros · Ferramenta de Vendas Mercado Livre</span>
     </div>
   </footer>
+  </div><!-- /.app-shell -->
 
   <!-- Netflix Theater Player Modal -->
   <div class="player-modal" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="modal-lesson-title" hidden>
