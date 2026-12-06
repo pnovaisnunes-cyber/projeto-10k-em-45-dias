@@ -53,7 +53,6 @@ const STORAGE_KEY = "mercado_pro_watched_v1";
 const DAYS_STORAGE_KEY = "projeto_10k_days_v1";
 const NOTES_STORAGE_KEY = "projeto_10k_notes_v1";
 const AUTH_STORAGE_KEY = "projeto_10k_auth_v1";
-const ACCESS_CODE = "ML10K"; // Código de acesso simples para alunos
 
 function build45DayPlan() {
   return [
@@ -626,21 +625,21 @@ function setupEvents() {
   });
 }
 
-/* Simple Member Login */
+/* Simple Member Login (Email Only) */
 function getAuthSession() {
   try {
     const raw = localStorage.getItem(AUTH_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return parsed && parsed.identity ? parsed : null;
+    return parsed && (parsed.email || parsed.identity) ? parsed : null;
   } catch {
     return null;
   }
 }
 
-function setAuthSession(identity) {
+function setAuthSession(email) {
   try {
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ identity }));
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ email }));
   } catch {
     // Ignore storage errors
   }
@@ -669,30 +668,23 @@ function syncAuthUI() {
 
 function setupAuth() {
   const form = document.getElementById("login-form");
-  const identityInput = document.getElementById("login-identity");
-  const codeInput = document.getElementById("login-code");
+  const emailInput = document.getElementById("login-email");
   const errorEl = document.getElementById("login-error");
   const logoutBtn = document.getElementById("logout-btn");
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const identity = identityInput.value.trim();
-    const code = codeInput.value.trim().toUpperCase();
+    const email = emailInput.value.trim();
 
-    if (!identity) {
-      errorEl.textContent = "Informe seu nome ou e-mail.";
-      identityInput.focus();
-      return;
-    }
-
-    if (code !== ACCESS_CODE) {
-      errorEl.textContent = "Código de acesso inválido. Confira e tente novamente.";
-      codeInput.focus();
+    if (!emailRegex.test(email)) {
+      errorEl.textContent = "Informe um e-mail válido para continuar.";
+      emailInput.focus();
       return;
     }
 
     errorEl.textContent = "";
-    setAuthSession(identity);
+    setAuthSession(email);
     syncAuthUI();
     window.scrollTo({ top: 0, behavior: "instant" });
   });

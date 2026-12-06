@@ -28,29 +28,17 @@
       </div>
 
       <h1 class="login-title" id="login-title">Acessar Área de Membros</h1>
-      <p class="login-subtitle">Entre com seu nome ou e-mail e o código de acesso para liberar as aulas.</p>
+      <p class="login-subtitle">Digite seu e-mail para liberar o acesso às aulas e acompanhar seu progresso.</p>
 
       <form class="login-form" id="login-form" novalidate>
         <div class="login-field">
-          <label class="login-label" for="login-identity">Nome ou E-mail</label>
+          <label class="login-label" for="login-email">Seu E-mail</label>
           <input
             class="login-input"
-            id="login-identity"
-            type="text"
-            placeholder="Ex: seuemail@exemplo.com"
-            autocomplete="username"
-            required
-          />
-        </div>
-
-        <div class="login-field">
-          <label class="login-label" for="login-code">Código de Acesso</label>
-          <input
-            class="login-input"
-            id="login-code"
-            type="password"
-            placeholder="Digite o código de acesso"
-            autocomplete="current-password"
+            id="login-email"
+            type="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
             required
           />
         </div>
